@@ -1,0 +1,42 @@
+import {Page, Locator} from '@playwright/test'
+
+export class LoginPage
+{
+   page: Page;
+   username: Locator;
+   password: Locator;
+   loginbutton: Locator;
+
+   constructor(page:Page)
+   {
+     this.page = page;
+     this.username = page.locator('#user-name');
+     this.password = page.locator('#password');
+     this.loginbutton = page.locator('#login-button')
+   }
+
+   async openwebsite()
+   {
+       await this.page.goto('https://www.saucedemo.com/')
+   }
+
+   async dologin()
+   {
+      await this.username.fill('standard_user');
+      await this.password.fill('secret_sauce');
+      await this.loginbutton.click();
+   }
+
+}
+
+
+import {test, expect} from '@playwright/test'
+import { LoginPage } from '../pages/loginpage'
+
+test('Validate Login' , async ({page})=>{
+
+    const loginpage = new LoginPage(page);
+    await loginpage.openwebsite();
+    await loginpage.dologin();
+    await page.waitForTimeout(5000);
+})

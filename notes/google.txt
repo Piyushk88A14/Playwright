@@ -1,0 +1,31 @@
+location popup and login with google. 
+
+import {tets,expect} from '@playwright/test'
+
+test('Location', async ({page,context})=>{
+await context.grantPermissions(['geolocation']) // context is used at browser level .when there is a function returning promise , have to use await keyword
+//await context.grantPermissions([]) when no permission is given.
+//await context.setGeolocation({latitude:40.7128, longitude: -74.0060})
+await page.goto('https://www.olx.in/')
+
+
+await context.clearPermission(); to remove the given permission. 
+})
+
+// code shared by deepak sir 
+
+import {test,expect} from '@playwright/test'
+
+test('Location', async ({page, context})=>{
+
+   await context.grantPermissions(['geolocation'], {origin: 'https://www.olx.in'});
+   //await context.grantPermissions([]);
+
+   await page.goto('https://www.olx.in/')
+
+
+   await page.waitForTimeout(5000);
+
+
+
+})

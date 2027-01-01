@@ -1,0 +1,10 @@
+create folder 
+open same folder in VS code 
+to install the playwright , Open new terminal  and npm init playwright@latest
+to know installed playwright version : npx playwright --version
+to run the playwright script 
+npx playwright test example.spec.ts --headed --project=chromium // headed means to show the execution in browser but by default run in headless
+
+// spec.ts is playwright script extension
+ 
+//npx playwright test example.spec.ts --headed will all test in all three browsers. 

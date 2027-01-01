@@ -1,0 +1,45 @@
+import {test,expect} from `@playwright/test`
+
+ 
+test('ValidatePageTitle',async ({page})=>{  // ValidatePageTitle is test title , second is arrrow function
+
+	await page.goto('https://www.saucedemo.com/'); // await is inbuilt function to wait till it complete the statement. 30 sec . Page is browser
+	const homepagetitle = await page.title();
+	console.log(homepagetitle);
+	await expect {page}.toHaveTitle('Swag Labs') // toHaveTitle will bring the actual with expected value i.e Swag Labs
+	await page.waitForTimeout(3000);
+})
+
+test('ValidateLogin',async ({page})=>
+{
+	await page.goto(''https://www.saucedemo.com/');
+	await page.locator('#user-name').fill('standard_user');
+	await page.locator('#password').fill('secret_user');
+	await page.locator('#jdkds').click();
+	await page.waitForTimout(3000);
+	await expect(page).toHaveURK('https://www.saucedemo.com/inventory.html')	
+})
+npx playwright test example.spec.ts --headed --project=chromium
+
+import {test,expect} from '@playwright/test'
+
+test('ValidateHomePageTitle' , async ({page})=>{
+
+  //Expected Result - Actual Result
+
+  await page.goto('https://www.saucedemo.com/');
+
+  await expect(page).toHaveTitle('Swag Labs');
+
+  await page.waitForTimeout(3000); 
+
+})
+
+test('ValidateLogin', async ({page})=>{
+
+  await page.goto('https://www.saucedemo.com/');
+  await page.locator('#user-name').fill('standard_user');
+  await page.locator('#password').fill('secret_sauce');
+  await page.locator('#login-button').click();
+
+  await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html')

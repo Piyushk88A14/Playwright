@@ -1,0 +1,16 @@
+import {CheckoutOne} from './CheckoutOne'; // single dot represents single folder. 
+
+async clickElement(locator: Locator): Promise<void> {
+    await locator.waitFor({ state: 'visible' });
+    await locator.click();
+  }
+
+
+async fillInput(locator: Locator, value: string): Promise<void> {
+    await locator.waitFor({ state: 'visible' });
+    await locator.fill(value);
+  }
+
+wrapper method
+
+base class is used for common methods and add more 

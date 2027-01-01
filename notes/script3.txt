@@ -1,0 +1,64 @@
+using await for assertions
+  //await expect(page).toHaveTitle('Swag Labs');
+
+good practise to keep all test individual 
+
+const url = 'https://www.saucedemo.com/';
+
+
+drop down: 
+test('DropDownDemo', aysnc ({page}) => {
+
+await  page.goto('https://testautomationpratice');
+await page.locator('#counrty').selectOption({label:'Canada'});
+await page.locator('#country').selectoption({index:5});
+await page.locator(#country).selectOption({label:'uk'})
+await age.waitforTimeout(5000); //30000 is 30 sec
+
+}
+
+import {test, expect} from '@playwright/test';
+
+test('DropDownDemo' , async ({page})=>{
+
+    await page.goto('https://testautomationpractice.blogspot.com/');
+
+    //await page.locator('#country').selectOption({label: 'Brazil'});
+    //await page.locator('#country').selectOption({index: 5});
+      await page.locator('#country').selectOption({value: 'uk'});
+
+    await page.waitForTimeout(5000);
+})
+
+//iframe
+iframe.spec.ts
+
+import {test, expect} from '@playwright/test';
+
+test('IframeDemo, async ({page})=>'){
+	await page.goto('https:jqueryui.com/autocomplete/');
+	const myiframe = await page.frameLocator('.demo-frame');// class represent with .(dot)
+	await myframe.locator('#tags').fill('java');
+	//await page.locator('#tags').fill('java');
+	await page.waitForTimeout(5000);
+
+})
+
+
+import {test, expect} from '@playwright/test'
+
+test('IframeDemo' , async ({page})=>{
+
+    await page.goto('https://jqueryui.com/autocomplete/');
+
+     //await page.locator('#tags').fill('java');
+
+    const myframe = await page.frameLocator('.demo-frame');
+
+    await myframe.locator('#tags').fill('java');   
+
+    await page.waitForTimeout(5000);
+
+})
+
+https://practicetestautomation.com/practice-test-login/

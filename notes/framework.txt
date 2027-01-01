@@ -1,0 +1,14 @@
+Framwork
+|
+|--base
+    |-basepage.ts
+|
+|--pages
+     |-page classes
+|
+|--test
+|
+|--fixture
+|
+|--testdata
+|--utils

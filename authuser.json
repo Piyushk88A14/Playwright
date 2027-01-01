@@ -1,0 +1,33 @@
+{
+  "cookies": [
+    {
+      "name": "session-username",
+      "value": "standard_user",
+      "domain": "www.saucedemo.com",
+      "path": "/",
+      "expires": 1797711740,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://www.saucedemo.com",
+      "localStorage": [
+        {
+          "name": "backtrace-guid",
+          "value": "6d2de354-05b8-4f17-8d78-7315e6fd6a1b"
+        },
+        {
+          "name": "backtrace-last-active",
+          "value": "1797711140139"
+        },
+        {
+          "name": "cart-contents",
+          "value": "[4]"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+import{test,expect} from 'playwright/test';
+
+test.describe.only('login test', ()=>{ (only will help to run a particular group and skip will help to skip the group which are not going to run)
+
+test('valid login', async({page})=>{
+
+
+
+await page.goto('https://www.saucedemo.com/');
+await page.locator('#user-name').fill('standard_user');
+await page.locator('#password').fill('secret_sauce');
+await page.locator('#login-button').click();
+	})
+
+test('invalid login', async({page})=>{
+await page.goto('https://www.saucedemo.com/');
+await page.locator('#user-name').fill('standard_dsduser');
+await page.locator('#password').fill('secret_ssdauce');
+await page.locator('#login-button').click();
+	})
+})
+
+test.describe.only('Product Page Test', ()=>{
+
+    test('Validate Product Detail', async ({page})=>{
+
+    await page.goto('https://www.saucedemo.com/');
+    await page.locator('#user-name').fill('standard_user');
+    await page.locator('#password').fill('secret_sauce');
+    await page.locator('#login-button').click();
+    
+    //assert that URL is correct after login
+    await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
+
+    await page.getByText('Sauce Labs Fleece Jacket').click();
+
+    await expect(page.getByText('Sauce Labs Fleece Jacket')).toBeVisible();
+    await page.waitForTimeout(1000);
+    })
+})
+
+
+import {test, expect} from '@playwright/test'
+
+test.describe.skip('Login Test' , ()=>{
+
+   test('Valid Login', async ({page})=>{
+
+    await page.goto('https://www.saucedemo.com/');
+    await page.locator('#user-name').fill('standard_user');
+    await page.locator('#password').fill('secret_sauce');
+    await page.locator('#login-button').click();
+    await page.waitForTimeout(1000);
+    })
+
+    test('InValid Login', async ({page})=>{
+
+    await page.goto('https://www.saucedemo.com/');
+    await page.locator('#user-name').fill('qwerty');
+    await page.locator('#password').fill('123456');
+    await page.locator('#login-button').click();
+    await page.waitForTimeout(1000);
+    })
+
+})
+
+test.describe.only('Product Page Test', ()=>{
+
+    test('Validate Product Detail', async ({page})=>{
+
+    await page.goto('https://www.saucedemo.com/');
+    await page.locator('#user-name').fill('standard_user');
+    await page.locator('#password').fill('secret_sauce');
+    await page.locator('#login-button').click();
+    
+    //assert that URL is correct after login
+    await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
+
+    await page.getByText('Sauce Labs Fleece Jacket').click();
+
+    await expect(page.getByText('Sauce Labs Fleece Jacket')).toBeVisible();
+    await page.waitForTimeout(1000);
+    })
+})

@@ -1,0 +1,60 @@
+qtg-brtp-coy
+
+Deepak Sharma
+09:43
+import {test as base , Page} from '@playwright/test'
+
+
+
+type MyFixture =
+{
+  loggedinpage: Page;
+
+}
+
+export const test = base.extend<MyFixture>({
+
+   loggedinpage: async({page},use)=>{
+
+           await page.goto('https://www.saucedemo.com/');
+           await page.locator('#user-name').fill('standard_user');
+           await page.locator('#password').fill('secret_sauce');
+           await page.locator('#login-button').click();
+           await use(page);   // Here fixture is ready for use to the test case
+        }
+})
+
+
+import {expect} from '@playwright/test'
+import {test} from '../fixtures/loginfixture'
+
+test('Validate Login', async ({loggedinpage})=>{
+
+    //await page.goto('https://www.saucedemo.com/');
+    //await page.locator('#user-name').fill('standard_user');
+    //await page.locator('#password').fill('secret_sauce');
+    //await page.locator('#login-button').click();
+    
+    //assert that URL is correct after login
+    await expect(loggedinpage).toHaveURL('https://www.saucedemo.com/inventory.html');
+        
+    await loggedinpage.waitForTimeout(5000);
+
+})
+//endtoend.spec.ts
+test('Validate Product Detail', async ({loggedinpage})=>{
+
+    //await page.goto('https://www.saucedemo.com/');
+    //await page.locator('#user-name').fill('standard_user');
+    //await page.locator('#password').fill('secret_sauce');
+    //await page.locator('#login-button').click();
+    
+    //assert that URL is correct after login
+    await expect(loggedinpage).toHaveURL('https://www.saucedemo.com/inventory.html');
+
+    await loggedinpage.getByText('Sauce Labs Fleece Jacket').click();
+
+    await expect(loggedinpage.getByText('Sauce Labs Fleece Jacket')).toBeVisible();
+   
+    await loggedinpage.waitForTimeout(5000);
+})

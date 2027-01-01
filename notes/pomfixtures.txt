@@ -1,0 +1,20 @@
+import {test as base , Page} from '@playwright/test'
+import {loginPage} from '../pages/loginpage'
+import {InventoryPage} from '../pages/inventorypage'
+ 
+type ObjectsFixture =
+{
+
+	loginpage: LoginPage;
+	inventory: InventoryPage;
+}
+
+base.extend<ObjectsFixture>({
+	loginpage:async({page},use)=>{
+	await use(new LoginPage(page));
+	}
+	inventorypage: async ({page},use)=>{
+	await use()new InventoryPage(page));
+	} 
+
+})

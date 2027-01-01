@@ -1,0 +1,87 @@
+import {Page, Locator} from '@playwright/test'
+
+export class BasePage
+{
+  page: Page;
+
+  constructor(page:Page)
+  {
+    this.page = page;
+  }  
+
+
+}
+
+
+import {Page, Locator} from '@playwright/test'
+import { BasePage } from '../base/basepage';
+
+export class CartPage extends BasePage
+{
+   //page: Page;
+   checkout: Locator;
+
+
+   constructor(page:Page)
+   {
+    //this.page = page;
+    super(page);
+    this.checkout = page.getByRole('button', {name: "Checkout"});
+   }
+
+   async clickCheckout()
+   {
+    await this.checkout.click();
+   }
+
+
+}
+
+import {Page, Locator} from '@playwright/test'
+import { TestData } from '../testdata/testData';
+import { BasePage } from '../base/basepage';
+
+export class CheckoutOne extends BasePage
+{
+   //page: Page;
+   firstname: Locator;
+   lastname: Locator;
+   zipcode: Locator;
+   continuebutton: Locator
+
+   constructor(page:Page)
+   { 
+    //this.page = page;
+    super(page)
+    this.firstname = page.getByPlaceholder('First Name');
+    this.lastname = page.getByPlaceholder('Last Name');
+    this.zipcode = page.getByPlaceholder('Zip/Postal Code');
+    this.continuebutton = page.locator('#continue');
+   }
+
+   async fillCheckoutInfo()
+   {
+        await this.firstname.fill(TestData.checkoutdata.firstname);
+        await this.lastname.fill(TestData.checkoutdata.lastname);
+        await this.zipcode.fill(TestData.checkoutdata.zipcode);
+        await this.continuebutton.click();
+   }
+
+}
+
+export const TestData = 
+{
+   logindata:
+   {
+     username: 'standard_user',
+     password: 'secret_sauce'
+   },
+
+   checkoutdata:
+   {
+     firstname: 'amit',
+     lastname: 'kumar',
+     zipcode: '123123'
+   }
+
+}

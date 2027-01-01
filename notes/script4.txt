@@ -1,0 +1,86 @@
+page is browser. 
+
+import {test,expect} from '@playwrisght.test'
+
+test('scroll test',async ({page})=>{
+
+ await page.goto('https://testautomationpractice.blogspot.com/');
+ //await page.mouse.wheel(0,500);//scroll using pixel value
+
+ //const genderdawait = await getbyLabel('gender'); 
+const genderdawait = await page.getbyText('gender'); // scroll upto an element/text.
+await genderwait.waitForTimeout(5000);
+const genderdawait.scrollintoviewifneeded();
+ //scroll to the bottom of the page using below javascript
+ await page.evalulate() => {
+	window.scrollTo(0,document.body.scrollHeight) // x, y // window scroll to particlular set of co-ordinates
+	})
+ 
+
+}
+
+////////////
+import {test, expect} from '@playwright/test'
+
+test('Scroll Test', async ({page})=>{
+
+    await page.goto('https://testautomationpractice.blogspot.com/');
+    await page.waitForTimeout(3000);
+    
+    //Scroll By Pixels
+    //await page.mouse.wheel(0,700);
+
+    //Scroll upto an element
+    //const countryelement = await page.getByText('Country:');
+    //await countryelement.scrollIntoViewIfNeeded();
+
+    //Scroll to the bottom of the page
+    await page.evaluate(()=>{
+        window.scrollTo(0, document.body.scrollHeight);
+    })
+
+    await page.waitForTimeout(5000);
+
+
+})
+//to maximize the window
+test('Maximize', async ({page})=>{
+	await page.setViewportSize({width:1536,height:824}); // go to browser console and type innderWidth : will get innerwidth or outwidth . type innerheight or outerheight to get the height.
+	await page.waitforTimeout(5000); 
+
+
+})
+
+import {test, expect} from '@playwright/test'
+
+test('DropDownDemo' , async ({page})=>{
+
+    await page.goto('https://testautomationpractice.blogspot.com/');
+
+    await page.setViewportSize({width: 1536, height: 824});
+
+    await page.waitForTimeout(5000);
+})
+
+//window.innerWidth() // to get the width and  window.innerHeight to get the height
+
+There's no getByLocator in Playwright. You're probably thinking of one of these:
+
+page.locator() takes a CSS or XPath selector:
+
+ts
+page.locator('#name');
+page.locator('.btn-primary');
+page.locator('//button[text()="Submit"]');
+
+The getBy* methods (note the capital letters: getByText, not getbytext):
+
+ts
+page.getByRole('button', { name: 'Submit' });  // best choice when possible
+page.getByText('Submit', { exact: true });
+page.getByLabel('Email');
+page.getByPlaceholder('Enter Name');
+page.getByTestId('submit-btn');                // matches data-testid
+page.getByAltText('Logo');
+page.getByTitle('Close');
+

@@ -1,0 +1,129 @@
+export const TestData = 
+{
+   logindata:
+   {
+     username: 'standard_user',
+     password: 'secret_sauce'
+   },
+
+   checkoutdata:
+   {
+     firstname: 'amit',
+     lastname: 'kumar',
+     zipcode: 123123
+   }
+
+}
+
+
+loginpage
+
+import {Page, Locator} from '@playwright/test'
+import { TestData } from '../testdata/testData';
+
+export class LoginPage
+{
+   page: Page;
+   username: Locator;
+   password: Locator;
+   loginbutton: Locator;
+
+   constructor(page:Page)
+   {
+     this.page = page;
+     this.username = page.locator('#user-name');
+     this.password = page.locator('#password');
+     this.loginbutton = page.locator('#login-button')
+   }
+
+   async openwebsite()
+   {
+       await this.page.goto('https://www.saucedemo.com/')
+   }
+
+   async dologin()
+   {
+      await this.username.fill(TestData.logindata.username);
+      await this.password.fill(TestData.logindata.password);
+      await this.loginbutton.click();
+   }
+
+}
+
+inventory page
+import {Page, Locator} from '@playwright/test'
+
+export class InventoryPage
+{
+    page: Page;
+    productTitle: Locator;
+
+    constructor(page:Page)
+    {
+        this.page = page;
+        this.productTitle = page.getByText('Sauce Labs Backpack');
+    }
+
+    async clickProductTitle()
+    {
+      await this.productTitle.click();
+
+    }
+}
+
+
+
+addtocartpage
+import {test, expect} from '@playwright/test'
+import { LoginPage } from '../../pages/loginpage'
+import { InventoryPage } from '../../pages/inventorypage'
+import { ProductDetailPage } from '../../pages/productdetailpage'
+
+test('Add To Cart', async ({page})=>{
+
+    const loginpage = new LoginPage(page);
+    await loginpage.openwebsite();
+    await loginpage.dologin();
+    const inventorypage = new InventoryPage(page);
+    await inventorypage.clickProductTitle();
+    await expect(page.getByText('Sauce Labs Backpack')).toBeVisible();
+
+    const productdetailspage = new ProductDetailPage(page);
+    await productdetailspage.clickAddtoCart();
+    await expect(productdetailspage.cartcounter).toHaveText('1');
+    await productdetailspage.clickCartIcon();
+
+    await page.waitForTimeout(5000);
+
+})
+
+
+import {Page, Locator} from '@playwright/test'
+
+export class ProductDetailPage
+{
+
+    page: Page;
+    addtocart: Locator;
+    cartcounter: Locator;
+    carticon: Locator;
+
+    constructor(page:Page)
+    {
+        this.page = page;
+        this.addtocart = page.locator('#add-to-cart');
+        this.cartcounter = page.locator('.shopping_cart_badge');
+        this.carticon = page.locator('.shopping_cart_link');
+    }
+
+    async clickAddtoCart()
+    {
+        this.addtocart.click();
+    }
+
+    async clickCartIcon()
+    {
+        this.carticon.click();
+    }
+    
+}

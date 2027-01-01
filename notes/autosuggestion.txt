@@ -1,0 +1,45 @@
+import {test, expect} from '@playwright/test';
+
+test('AutoSuggest Validation',  async({page})=>{
+
+await page.goto('https://www.youtube.com/watch?v=FzOjUtANYEQ&t=1813s');
+
+await page.getByPlaceholder('Search').fill('playwright');
+await page.waitForSelector('.ytSuggestionComponentLeftContainer'); //waiting
+const allsugestion = page.locator('ytSuggestioncomponeLeftContainer'); // will store list of elements 
+cosnt suggestionTexts = await allsugestion.allTextContents();
+
+for (let i=0; i<suggestionTexts.length;i++)
+{
+
+    console.log(suggestionTexts[i]);
+    expect(suggestionTexts[i]).tocontain('plawright');
+
+}
+await page.waitForTimeout(5000);1
+
+})
+
+
+import {test, expect} from '@playwright/test'
+
+test('AutoSuggest Validattion' , async ({page})=>{
+
+    await page.goto('https://www.youtube.com/@LetsLearnQA')
+
+    await page.getByPlaceholder('Search').fill('playwright');
+
+    await page.waitForSelector('.ytSuggestionComponentLeftContainer');
+
+    const allsuggestions = page.locator('.ytSuggestionComponentLeftContainer');
+
+    const suggestionTexts = await allsuggestions.allTextContents();
+
+    for(let i=0; i < suggestionTexts.length; i++)
+    {
+        //console.log(suggestionTexts[i]);
+        expect(suggestionTexts[i]).toContain('playwright');
+    }
+
+    await page.waitForTimeout(5000);
+})

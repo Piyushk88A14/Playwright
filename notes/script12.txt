@@ -1,0 +1,33 @@
+new tabs are opening for each test ?
+
+
+mport {test, expect} from '@playwright/test'
+
+test('Table Demo Test' , async ({page})=>{
+
+    await page.goto('https://www.testmuai.com/selenium-playground/table-sort-search-demo/');
+
+    const headers = page.locator('table thead tr th');
+
+    //const headerscount = await headers.count();
+    /*for(let i=0; i<headerscount; i++)
+    {                       
+        let heading = await headers.nth(i).textContent();
+        console.log(heading);
+    }*/
+
+    const headings:string[] = await headers.allTextContents();
+
+    for(let i=0; i<headings.length; i++)
+    {
+        console.log(headings[i]);
+    }
+    
+   
+    const rows = page.locator('table tbody tr');
+    console.log(await rows.count());
+
+
+
+    await page.waitForTimeout(5000);
+})  

@@ -1,0 +1,32 @@
+import {expect} from '@playwright/test'
+import { LoginPage } from '../../pages/loginpage'
+import {test} from '../../pomfixture/PageObjectFixture'
+
+test('Validate Login' , async ({page, loginpage})=>{
+
+    //const loginpage = new LoginPage(page);
+    await loginpage.openwebsite();
+    await loginpage.dologin();
+    await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
+    await page.waitForTimeout(5000);
+})
+
+//updated inventory page
+import {expect} from '@playwright/test'
+import { LoginPage } from '../../pages/loginpage'
+import { InventoryPage } from '../../pages/inventorypage'
+import{test} from '../../pomfixture/PageObjectFixture'
+
+test('Click Product Title' , async ({page, loginpage, inventorypage})=>{
+
+    //const loginpage = new LoginPage(page);
+    await loginpage.openwebsite();
+    await loginpage.dologin();
+
+    //const inventorypage = new InventoryPage(page);    
+    await inventorypage.clickProductTitle();
+    await expect(page.getByText('Sauce Labs Backpack')).toBeVisible();
+
+    await page.waitForTimeout(5000);
+
+})

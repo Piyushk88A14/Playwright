@@ -1,0 +1,132 @@
+import {test,expect,Page} from '@playwright/test'
+
+let page : Page; // to use page as Page, need to import page Type
+let context;
+test.beforeAll('Setup' ,async ({browser})=>{ // called hooks to avoid repitation of same code. It will only one time
+context = await browser.newContext(); // context is a new session
+page = await browser.newPage();
+await page.goto('https://www.saucedemo.com/');
+await page.locator('#user-name').fill('standard_user');
+await page.locator('#password').fill('secret_sauce');
+await page.locator('#login-button').click();
+
+})
+
+test.afterAll('Tear Down',async ({browser})=>{ // fixture means readymade objects. thats why page need to rplace with broweser
+	
+await page.locator('#react-burger-menu-btn').click();
+    await page.locator('#logout_sidebar_link').click();
+    await page.waitForTimeout(3000);
+
+})
+
+test('login test',async({page}) =>{ // Page and POM are not same. 
+
+await expect.soft(page).toHaveURL('https://www.saucedemo.com/inventory.html'); //soft  assertion. 
+console.log('URI assesion checked');
+await expect(page.getByText('Products').toveVisible();
+
+console.log('Product assesion checked');
+await page.WaitForTime(5000);
+
+})
+
+test('Add to cart', asycn({page}) =>
+{
+	
+  await page.locator('#add-to-cart-sauce-labs-backpack').click();
+
+  expect(await page.locator('.shopping_cart_badge')).toBeVisible();
+
+  await page.waitForTimeout(5000);
+
+})
+
+
+
+
+import {test, expect} from '@playwright/test'
+
+test.beforeEach('SetUp', async ({page})=>{
+
+  await page.goto('https://www.saucedemo.com/');
+  await page.locator('#user-name').fill('standard_user');
+  await page.locator('#password').fill('secret_sauce');
+  await page.locator('#login-button').click();
+
+})
+
+test.afterEach('TearDown', async ({page})=>{
+
+    await page.locator('#react-burger-menu-btn').click();
+    await page.locator('#logout_sidebar_link').click();
+    await page.waitForTimeout(3000);
+
+})
+
+
+test('Validate URL', async ({page})=>{  
+
+  await expect.soft(page).toHaveURL('https://www.saucedemo.com/qainventory.html');
+  console.log('URl Assersion Checked')
+  await expect(page.getByText('Products')).toBeVisible();
+  console.log('Products Assersion Checked')
+   
+  await page.waitForTimeout(5000);
+
+})
+
+test('Add to Cart', async ({page})=>{
+
+  await page.locator('#add-to-cart-sauce-labs-backpack').click();
+
+  expect(await page.locator('.shopping_cart_badge')).toBeVisible();
+
+  await page.waitForTimeout(5000);
+
+})
+
+import {test, expect, Page} from '@playwright/test'
+
+let page:Page;
+let context;
+
+test.beforeAll('SetUp', async ({browser})=>{
+  context = await browser.newContext();
+  page = await context.newPage();
+  await page.goto('https://www.saucedemo.com/');
+  await page.locator('#user-name').fill('standard_user');
+  await page.locator('#password').fill('secret_sauce');
+  await page.locator('#login-button').click();
+
+})
+
+test.afterAll('TearDown', async ()=>{
+
+    await page.locator('#react-burger-menu-btn').click();
+    await page.locator('#logout_sidebar_link').click();
+    await page.waitForTimeout(3000);
+
+})
+
+
+test('Validate URL', async ()=>{  
+
+  await expect.soft(page).toHaveURL('https://www.saucedemo.com/inventory.html');
+  console.log('URl Assersion Checked')
+  await expect(page.getByText('Products')).toBeVisible();
+  console.log('Products Assersion Checked')
+   
+  await page.waitForTimeout(5000);
+
+})
+
+test('Add to Cart', async ()=>{
+
+  await page.locator('#add-to-cart-sauce-labs-backpack').click();
+
+  expect(await page.locator('.shopping_cart_badge')).toBeVisible();
+
+  await page.waitForTimeout(5000);
+
+})

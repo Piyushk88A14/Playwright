@@ -1,0 +1,40 @@
+import {test, expect} from '@playwright/test'
+
+test('Login Test' , ()=>{
+
+   test('Valid Login', async ({page})=>{
+
+    await page.goto('https://www.saucedemo.com/');
+    await page.locator('#user-name').fill('standard_user');
+    await page.locator('#password').fill('secret_sauce');
+    await page.locator('#login-button').click();
+    await page.waitForTimeout(1000);
+    await expect(page).toHaveScreenshot('homepage.png',{maxDiffPixels:2935})
+
+    })
+
+
+})
+
+
+npx playwright-showreport
+
+
+
+import {test, expect} from '@playwright/test'
+
+test('Visual' , async ({page, context})=>{
+
+    await page.goto('https://demoblaze.com/index.html');
+
+    await page.locator('#login2').click();
+    await page.locator('#loginusername').fill('pro111');  //demouser555 //pro111
+    await page.locator('#loginpassword').fill('123456');
+    await page.getByRole('button', {name: 'Log in'}).click();
+    await page.waitForTimeout(2000);
+
+    await expect(page).toHaveScreenshot('homepage.png');  // this line will take the screenshot with nane homepage.png
+    //await expect(page).toHaveScreenshot('homepage.png', {maxDiffPixels: 2935});
+
+    await page.waitForTimeout(3000);
+})

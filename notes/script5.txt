@@ -1,0 +1,21 @@
+import {test,expect} from '@playwrisght.test';
+
+test('popup',async ({Page}) =>{
+	await page.goto(https://testautomationpractice.blogspot.com/);
+
+	//alert is created as dialog event 
+	//event listner 
+	page.on('dialog',async (dialog)=>{  //opened alert all info passed to dialog
+		console.log(dialog.message());
+		//await dialog.accept(); // to click on ok 
+		await page.keyboard.press('Escape');
+		await page.mouse();
+		//await dialog.dismiss();
+	
+	})
+	//await page.getbytext('Simple Alert').click(); // above function is called listner has to writen before the this line
+	await page.getbytext('Confirmation Alert').click();
+	
+	
+
+}

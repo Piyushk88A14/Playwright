@@ -1,0 +1,19 @@
+fullyParallel:false
+npx playwright show-report 
+
+
+import { test, expect } from '@playwright/test'; // test, expect are functions need to import from playwright/test
+
+//test for creating test case in our file 
+// expect for validation 
+
+test('ValidatePageTitle', async ({page})=>{ // test has two paramters . Playwright has a object called {page} will return browser.
+
+await page.goto('https://support.saucelabs.com/s/');
+
+const pageTitle = await page.title();
+console.log(pageTitle);
+
+await page.waitForTimeout(3000)
+})
+
