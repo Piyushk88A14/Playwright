@@ -8,7 +8,7 @@ test('Filter Validattion' , async ({page})=>{
 
      await page.waitForTimeout(3000);
 
-    const allTitleElements = depage.locator('.shelf-item__title');
+    const allTitleElements = page.locator('.shelf-item__title');
 
     const titleTexts = await allTitleElements.allTextContents();
 
